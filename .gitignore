@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Adam
+# OpenWrt source trees - not part of V-Router repo
+openwrt/
+openwrt-25.12.6/
+
+# Build artifacts
+build/
+bin/
+*.bin
+*.img
+*.gz
+*.xz
+*.tar.gz
+.DS_Store
+
+# Podman local storage
+.podman/
+
+# Python virtual environments
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Container runtime files (podman graphroot/runroot — huge, local only)
+.container/storage/
+.container/runroot/
+.container/tmp/
+.podman/
+
+# Local worktrees / embedded repositories
+.worktrees/
+
+# Local GPG keyring/trust files (public key stays, generated trust db does not)
+resources/gnupg/
+
+# pytest cache
+.pytest_cache/
+.container/storage/
+.container/runroot/
+.container/home/
+.container/runtime/
+
+# Locally generated GnuPG keyring and trust database
+resources/gnupg/
+
+# Locally installed third-party agent skills
+.agents/skills/
+skills-lock.json
+/home/mo/Work/V-Router/openwrt-25.12.6/private-key.pem
+/home/mo/Work/V-Router/openwrt-25.12.6/public-key.pem

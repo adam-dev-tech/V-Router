@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Adam
+
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: id\n"
+
+msgid "V-Router Status"
+msgstr "Status V-Router"
+
+msgid "Property"
+msgstr "Properti"
+
+msgid "Value"
+msgstr "Nilai"
+
+msgid "Hostname"
+msgstr "Nama Host"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Healthy"
+msgstr "Sehat"

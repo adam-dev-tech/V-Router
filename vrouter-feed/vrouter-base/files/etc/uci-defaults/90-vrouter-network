@@ -1,0 +1,37 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Adam
+
+# V-Router safe network defaults
+
+# Enable IPv4 and IPv6
+uci -q batch << 'EOF'
+set network.lan.ipv6='auto'
+set network.wan.ipv6='auto'
+set dhcp.lan.dhcpv6='server'
+set dhcp.lan.ra='server'
+set dhcp.lan.ra_slaac='1'
+set dhcp.lan.ra_flags='managed-config' 'other-config'
+EOF
+
+# Ensure LAN and WAN are separate (not bridged)
+uci -q batch << 'EOF'
+set network.wan=interface
+set network.wan.proto='dhcp'
+set network.wan.ifname='eth0'
+delete network.lan.ifname 2>/dev/null
+set network.lan.ifname='eth1'
+EOF
+
+# Firewall - deny unsolicited WAN input
+uci -q batch << 'EOF'
+set firewall.@zone[1].input='reject'
+set firewall.@zone[1].forward='reject'
+set firewall.@zone[1].output='accept'
+EOF
+
+uci commit
+exit 0
+# Ensure dnsmasq enabled for DHCP/DNS
+/etc/init.d/dnsmasq enable 2>/dev/null
+/etc/init.d/dnsmasq start 2>/dev/null
